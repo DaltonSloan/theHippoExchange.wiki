@@ -47,10 +47,6 @@ New to the project? Start here:
 - **Mongo Express**: `http://localhost:8081` (local)
 - **Repository**: [GitHub link]
 
-## 📖 Project Context
-
-This backend was developed as part of a **Scrum-based academic project** by a 7-person web development team. The project implements an MVP focusing on asset cataloging and maintenance tracking, with features prioritized based on stakeholder requirements.
-
 ---
 
 **Ready to dive in?** Head to the [[Development Setup](https://claude.ai/chat/link)](link) guide to get started!
