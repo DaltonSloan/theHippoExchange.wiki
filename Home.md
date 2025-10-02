@@ -42,7 +42,7 @@ New to the project? Start here:
 
 ## 🔗 Quick Links
 
-- **Live API**: [Production endpoint]
+- **Live API**: https://api.thehippoexchange.com/
 - **Swagger UI**: `http://localhost:8080/swagger` (local)
 - **Mongo Express**: `http://localhost:8081` (local)
 - **Repository**: [GitHub link]
