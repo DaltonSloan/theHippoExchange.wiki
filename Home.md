@@ -16,6 +16,17 @@
 <li><strong>[[Deployment Guide]]</strong> - Production deployment</li>
 </ol>
 <hr>
+<h2>🔗 Essential Links</h2>
+
+Resource | URL
+-- | --
+Production API | https://api.thehippoexchange.com/swagger
+Local Swagger | http://localhost:8080/swagger
+Mongo Express | http://localhost:8081 (admin/admin)
+GitHub | https://github.com/DaltonSloan/theHippoExchange
+
+
+<hr>
 <h2>📚 API Endpoints</h2>
 <h3><strong>[[Assets API]]</strong></h3>
 <p>Asset catalog management - create, retrieve, update, and delete assets.</p>
@@ -40,21 +51,6 @@
 <li><code>user_33UeOCZ7LGxjHJ8dkwnAIozslO0</code> (Bob Builder - Contractor)</li>
 </ul>
 <hr>
-<h2>🎯 Common Use Cases</h2>
-<p><strong>Frontend Implementation:</strong></p>
-<ul>
-<li><strong>[[Display Asset Inventory]]</strong> - Dashboard with all user assets</li>
-<li><strong>[[Create Asset with Maintenance]]</strong> - Multi-step form workflow</li>
-<li><strong>[[Show Upcoming Maintenance]]</strong> - Calendar/list views with filters</li>
-<li><strong>[[Search and Filter Assets]]</strong> - Client-side filtering patterns</li>
-</ul>
-<p><strong>Mobile Development:</strong></p>
-<ul>
-<li><strong>[[Mobile Authentication]]</strong> - Clerk mobile integration</li>
-<li><strong>[[Offline Sync]]</strong> - Offline-first strategies</li>
-<li><strong>[[Image Upload]]</strong> - Asset photo handling</li>
-</ul>
-<hr>
 <h2>🛠️ Developer Resources</h2>
 <p><strong>Reference:</strong></p>
 <ul>
@@ -75,17 +71,6 @@
 <li><strong>[[Postman Collections]]</strong> - API test imports</li>
 <li><strong>[[Troubleshooting]]</strong> - Common issues and solutions</li>
 </ul>
-<hr>
-<h2>🔗 Essential Links</h2>
-
-Resource | URL
--- | --
-Production API | https://api.thehippoexchange.com/swagger
-Local Swagger | http://localhost:8080/swagger
-Mongo Express | http://localhost:8081 (admin/admin)
-GitHub | https://github.com/DaltonSloan/theHippoExchange
-
-
 <hr>
 <h2>📋 Tech Stack</h2>
 <p>.NET 8 • C# • MongoDB 7 • Clerk Auth • Docker • Google Cloud Run • Swagger/OpenAPI</p>
