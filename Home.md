@@ -1,6 +1,7 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body># The HippoExchange API Documentation
+<!--StartFragment--><html><head></head><body>
+<h1>The HippoExchange API Documentation<\h1>
 
 Welcome to the official backend API documentation for The HippoExchange. This guide is for frontend and backend developers, providing a clear reference for all available endpoints and data structures.
 
