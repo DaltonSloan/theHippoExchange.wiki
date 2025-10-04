@@ -26,13 +26,6 @@
 <p>All API endpoints are relative to the following base URL:</p>
 <pre><code>https://api.thehippoexchange.com/swagger
 </code></pre>
-<h3>Authentication</h3>
-<p>All requests to the API must be authenticated. Authentication is handled via an API key passed in the request headers.</p>
-
-Header Name | Value
--- | --
-Authorization | Bearer YOUR_API_KEY
-
 
 <p><strong>Success Response (200 OK):</strong></p>
 <pre><code class="language-json">{
