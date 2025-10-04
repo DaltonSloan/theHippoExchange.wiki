@@ -1,59 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>The HippoExchange API Documentation</h1>
-<p>Welcome to the official backend API documentation for The HippoExchange. This guide is for frontend and backend developers, providing a clear reference for all available endpoints and data structures.</p>
-<hr>
-<h2>Table of Contents</h2>
-<ol>
-<li>Getting Started
-<ul>
-<li>Base URL</li>
-<li>Authentication</li>
-<li>Standard Responses</li>
-</ul>
-</li>
-<li>API Endpoints
-<ul>
-<li>Users</li>
-<li>Assets</li>
-<li>Maintenance</li>
-</ul>
-</li>
-<li>Clerk Webhooks (For Backend Developers)</li>
-<li>Admin &amp; Seeding (For Development)</li>
-</ol>
-<hr>
-<h2>Getting Started</h2>
-<h3>Base URL</h3>
-
-Environment | Base URL
--- | --
-Local Development | http://localhost:8080/swagger
-Production | https://api.thehippoexchange.com/swagger
-
-
-<p><strong>Success Response (204 No Content):</strong> Indicates the deletion was successful.</p>
-<hr>
-<h2>Clerk Webhooks (For Backend Developers)</h2>
-<h4><code>POST /api/webhooks/clerk</code></h4>
-<p><strong>Description:</strong> Receives webhook events from Clerk to create, update, or delete users in the application database, keeping them in sync.</p>
-<p><strong>Authentication:</strong> Secured by Clerk's webhook signature (handled by Clerk).</p>
-<p><strong>Event Types Handled:</strong> <code>user.created</code>, <code>user.updated</code>, <code>user.deleted</code>.</p>
-<hr>
-<h2>Admin &amp; Seeding (For Development)</h2>
-<p>These endpoints are for setting up a local development environment with realistic test data.</p>
-<h4><code>POST /api/admin/seed</code></h4>
-<p><strong>Description:</strong> Seeds the database with 3 demo users and their associated assets and maintenance records. This is idempotent; it clears old demo data before adding new data.</p>
-<hr>
-<h4><code>DELETE /api/admin/seed</code></h4>
-<p><strong>Description:</strong> Removes only the demo data from the database. Other user data is unaffected.</p>
-<hr>
-<h4><code>GET /api/admin/seed/status</code></h4>
-<p><strong>Description:</strong> Checks if demo data currently exists in the database and returns a summary.</p>
-<hr>
-<p><strong>Last Updated:</strong> 2025-10-03</p></body></html><!--EndFragment-->
-</body>
-</html># The HippoExchange API Documentation
+<!--StartFragment--><html><head></head><body># The HippoExchange API Documentation
 
 Welcome to the official backend API documentation for The HippoExchange. This guide is for frontend and backend developers, providing a clear reference for all available endpoints and data structures.
 
