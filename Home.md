@@ -1,98 +1,400 @@
-<html><head></head><body><h1>HippoExchange Backend Wiki</h1>
-<p>REST API for cataloging personal assets and scheduling preventative maintenance.</p>
-<p><strong>Core Features:</strong> Asset management, maintenance tracking, user profiles, Clerk authentication</p>
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Backend API Documentation</h1>
+<p>Welcome to the official backend API documentation. This guide is intended for frontend developers (Web &amp; Mobile) and backend developers to provide a clear, simple, and accurate reference for all available endpoints and data structures.</p>
 <hr>
-<h2>🚀 Quick Start</h2>
-<h3>Frontend Developers</h3>
+<h2>Table of Contents</h2>
 <ol>
-<li><strong>[[Quick Start Guide]]</strong> - First API call in 5 minutes</li>
-<li><strong>[[Authentication Setup]]</strong> - Clerk integration</li>
-<li><strong>[[Common Workflows]]</strong> - API sequences for typical features</li>
-</ol>
-<h3>Backend Developers</h3>
-<ol>
-<li><strong>[[Local Development Setup]]</strong> - Environment setup</li>
-<li><strong>[[Database Schema]]</strong> - MongoDB structure</li>
-<li><strong>[[Deployment Guide]]</strong> - Production deployment</li>
+<li><a href="https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#getting-started">Getting Started</a>
+<ul>
+<li><a href="https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#base-url">Base URL</a></li>
+<li><a href="https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#authentication">Authentication</a></li>
+<li><a href="https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#standard-responses">Standard Responses</a></li>
+</ul>
+</li>
+<li><a href="https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#api-endpoints">API Endpoints</a>
+<ul>
+<li><a href="https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#users">Users</a></li>
+<li><a href="https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#products">Products</a></li>
+<li><a href="https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#orders">Orders</a></li>
+</ul>
+</li>
 </ol>
 <hr>
-<h2>🔗 Essential Links</h2>
+<h2>Getting Started</h2>
+<h3>Base URL</h3>
+<p>All API endpoints are relative to the following base URL:</p>
+<pre><code>https://api.yourdomain.com/v1
+</code></pre>
+<h3>Authentication</h3>
+<p>All requests to the API must be authenticated. Authentication is handled via an API key passed in the request headers.</p>
 
-Resource | URL
+Header Name | Value
 -- | --
-Production API | https://api.thehippoexchange.com/swagger
-Local Swagger | http://localhost:8080/swagger
-Mongo Express | http://localhost:8081 (admin/admin)
-GitHub | https://github.com/DaltonSloan/theHippoExchange
+Authorization | Bearer YOUR_API_KEY
 
 
+<p><strong>Success Response (200 OK):</strong></p>
+<pre><code class="language-json">{
+  "data": {
+    "orderId": "ord_u1v2w3x4",
+    "userId": "usr_a1b2c3d4",
+    "status": "shipped",
+    "totalAmount": 141.97,
+    "items": [
+        {
+          "productId": "prod_m3n4o5p6",
+          "name": "Wireless Mouse",
+          "quantity": 2,
+          "price": 25.99
+        },
+        {
+          "productId": "prod_q7r8s9t0",
+          "name": "Mechanical Keyboard",
+          "quantity": 1,
+          "price": 89.99
+        }
+    ],
+    "shippingAddress": "123 Main St, Anytown, USA 12345",
+    "createdAt": "2025-10-03T19:04:00Z",
+    "updatedAt": "2025-10-04T10:00:00Z"
+  }
+}
+</code></pre>
 <hr>
-<h2>📚 API Endpoints</h2>
-<h3><strong>[[Assets API]]</strong></h3>
-<p>Asset catalog management - create, retrieve, update, and delete assets.</p>
-<p><strong>Endpoints:</strong> <code>POST /api/assets</code>, <code>GET /api/assets</code>, <code>PUT /api/assets/{id}</code>, <code>GET /api/users/{userId}/assets</code></p>
-<hr>
-<h3><strong>[[Maintenance API]]</strong></h3>
-<p>Maintenance scheduling and tracking for assets.</p>
-<p><strong>Endpoints:</strong> <code>POST /api/assets/{id}/maintenance</code>, <code>GET /api/assets/{id}/maintenance</code>, <code>GET /api/maintenace</code></p>
-<p>⚠️ <strong>Note:</strong> Global endpoint typo: <code>/api/maintenace</code> (missing 'n')</p>
-<hr>
-<h3><strong>[[User Management]]</strong></h3>
-<p>User profiles and Clerk authentication integration.</p>
-<p><strong>Endpoints:</strong> <code>GET /users/{id}</code>, <code>PATCH /users/{id}</code>, <code>POST /api/webhooks/clerk</code>, <code>GET /users</code></p>
-<hr>
-<h3><strong>[[Admin &amp; Database]]</strong></h3>
-<p>Database seeding and development tools.</p>
-<p><strong>Endpoints:</strong> <code>POST /api/admin/seed</code>, <code>DELETE /api/admin/seed</code>, <code>GET /api/admin/seed/status</code></p>
-<p><strong>Demo Users:</strong></p>
-<ul>
-<li><code>user_33UeIDzYloCoZABaaCR1WPmV7MT</code> (John Smith - Homeowner)</li>
-<li><code>user_33UeKv6eNbmLb2HClHd1PN51AZ5</code> (Jane Doe - Hobbyist)</li>
-<li><code>user_33UeOCZ7LGxjHJ8dkwnAIozslO0</code> (Bob Builder - Contractor)</li>
-</ul>
-<hr>
-<h2>🛠️ Developer Resources</h2>
-<p><strong>Reference:</strong></p>
-<ul>
-<li><strong>[[Data Models]]</strong> - Complete field reference for all entities</li>
-<li><strong>[[API Response Formats]]</strong> - Success and error structures</li>
-<li><strong>[[Status Codes]]</strong> - HTTP codes in context</li>
-<li><strong>[[Date &amp; Time Handling]]</strong> - UTC conventions</li>
-</ul>
-<p><strong>Integration:</strong></p>
-<ul>
-<li><strong>[[Clerk Webhooks]]</strong> - User lifecycle events</li>
-<li><strong>[[File Upload]]</strong> - Asset image storage</li>
-<li><strong>[[Error Handling]]</strong> - Error response patterns</li>
-</ul>
-<p><strong>Testing:</strong></p>
-<ul>
-<li><strong>[[Demo Data]]</strong> - Pre-seeded test data</li>
-<li><strong>[[Postman Collections]]</strong> - API test imports</li>
-<li><strong>[[Troubleshooting]]</strong> - Common issues and solutions</li>
-</ul>
-<hr>
-<h2>📋 Tech Stack</h2>
-<p>.NET 8 • C# • MongoDB 7 • Clerk Auth • Docker • Google Cloud Run • Swagger/OpenAPI</p>
-<hr>
-<h2>🔍 Quick Navigation</h2>
-<p><strong>Building frontend?</strong> → Start with [[Quick Start Guide]] and [[Assets API]]<br>
-<strong>Backend development?</strong> → Check [[Local Development Setup]]<br>
-<strong>Testing/QA?</strong> → See [[Demo Data]] and [[Troubleshooting]]</p>
-<p><strong>Need help with:</strong></p>
-<ul>
-<li>Authentication → [[Authentication Setup]]</li>
-<li>Errors → [[Error Handling]]</li>
-<li>Database → [[Database Schema]]</li>
-<li>Deployment → [[Deployment Guide]]</li>
-</ul>
-<hr>
-<h2>🆘 Support</h2>
-<ol>
-<li>Search this wiki</li>
-<li>Check [[Troubleshooting]]</li>
-<li>Ask in Discord #database (Web Team)</li>
-<li>File GitHub issue</li>
-</ol>
-<hr>
-<p><em>Last updated: October 2, 2025</em></p></body></html>
+<p><strong>Last Updated:</strong> 2025-10-03</p></body></html><!--EndFragment-->
+</body>
+</html># Backend API Documentation
+
+Welcome to the official backend API documentation. This guide is intended for frontend developers (Web & Mobile) and backend developers to provide a clear, simple, and accurate reference for all available endpoints and data structures.
+
+---
+
+## Table of Contents
+
+1. [[Getting Started](https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#getting-started)](#getting-started)
+   - [[Base URL](https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#base-url)](#base-url)
+   - [[Authentication](https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#authentication)](#authentication)
+   - [[Standard Responses](https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#standard-responses)](#standard-responses)
+2. [[API Endpoints](https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#api-endpoints)](#api-endpoints)
+   - [[Users](https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#users)](#users)
+   - [[Products](https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#products)](#products)
+   - [[Orders](https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#orders)](#orders)
+
+---
+
+## Getting Started
+
+### Base URL
+
+All API endpoints are relative to the following base URL:
+
+```
+https://api.yourdomain.com/v1
+```
+
+### Authentication
+
+All requests to the API must be authenticated. Authentication is handled via an API key passed in the request headers.
+
+| Header Name | Value |
+|-------------|-------|
+| `Authorization` | `Bearer YOUR_API_KEY` |
+
+Replace `YOUR_API_KEY` with the key provided to your team. Requests without a valid API key will receive a `401 Unauthorized` error.
+
+**Example Request Header:**
+
+```http
+Authorization: Bearer abc123def456ghi789
+Content-Type: application/json
+```
+
+### Standard Responses
+
+- **Success:** Successful requests will return a `2xx` status code.
+- **Client Error:** Invalid requests (e.g., missing parameters) will return a `4xx` status code.
+- **Server Error:** Internal server issues will return a `5xx` status code.
+
+All error responses will follow this format:
+
+```json
+{
+  "error": {
+    "status": 404,
+    "message": "Resource not found."
+  }
+}
+```
+
+---
+
+## API Endpoints
+
+### Users
+
+The User resource represents the application's users.
+
+#### `GET /users`
+
+**Description:** Retrieves a paginated list of all users.
+
+**Query Parameters:**
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `page` | integer | No | 1 | The page number to retrieve. |
+| `limit` | integer | No | 20 | The number of users per page. |
+
+**Success Response (200 OK):**
+
+```json
+{
+  "data": [
+    {
+      "userId": "usr_a1b2c3d4",
+      "username": "jane_doe",
+      "email": "jane.doe@example.com",
+      "createdAt": "2025-10-03T18:30:00Z"
+    },
+    {
+      "userId": "usr_e5f6g7h8",
+      "username": "john_smith",
+      "email": "john.smith@example.com",
+      "createdAt": "2025-10-02T11:00:00Z"
+    }
+  ],
+  "pagination": {
+    "currentPage": 1,
+    "totalPages": 5,
+    "totalUsers": 98
+  }
+}
+```
+
+---
+
+#### `GET /users/{userId}`
+
+**Description:** Retrieves a single user by their unique ID.
+
+**URL Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `userId` | string | Yes | The unique identifier of the user. |
+
+**Success Response (200 OK):**
+
+```json
+{
+  "data": {
+    "userId": "usr_a1b2c3d4",
+    "username": "jane_doe",
+    "email": "jane.doe@example.com",
+    "firstName": "Jane",
+    "lastName": "Doe",
+    "createdAt": "2025-10-03T18:30:00Z"
+  }
+}
+```
+
+**Error Response (404 Not Found):**
+
+```json
+{
+  "error": {
+    "status": 404,
+    "message": "User not found."
+  }
+}
+```
+
+---
+
+#### `POST /users`
+
+**Description:** Creates a new user.
+
+**Request Body:**
+
+```json
+{
+  "username": "new_user",
+  "email": "new.user@example.com",
+  "password": "aVeryStrongPassword123!",
+  "firstName": "New",
+  "lastName": "User"
+}
+```
+
+**Success Response (201 Created):**
+
+```json
+{
+  "data": {
+    "userId": "usr_i9j0k1l2",
+    "username": "new_user",
+    "email": "new.user@example.com",
+    "firstName": "New",
+    "lastName": "User",
+    "createdAt": "2025-10-03T19:04:00Z"
+  }
+}
+```
+
+---
+
+### Products
+
+The Product resource represents items available for sale.
+
+#### `GET /products`
+
+**Description:** Retrieves a list of all available products.
+
+**Query Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `category` | string | No | Filters products by category. |
+| `inStock` | boolean | No | Filters for products that are in stock. |
+
+**Success Response (200 OK):**
+
+```json
+{
+  "data": [
+    {
+      "productId": "prod_m3n4o5p6",
+      "name": "Wireless Mouse",
+      "price": 25.99,
+      "stock": 150,
+      "category": "electronics"
+    },
+    {
+      "productId": "prod_q7r8s9t0",
+      "name": "Mechanical Keyboard",
+      "price": 89.99,
+      "stock": 75,
+      "category": "electronics"
+    }
+  ]
+}
+```
+
+---
+
+#### `GET /products/{productId}`
+
+**Description:** Retrieves a single product by its unique ID.
+
+**URL Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `productId` | string | Yes | The unique identifier of the product. |
+
+**Success Response (200 OK):**
+
+```json
+{
+  "data": {
+    "productId": "prod_m3n4o5p6",
+    "name": "Wireless Mouse",
+    "description": "An ergonomic wireless mouse with a long-lasting battery.",
+    "price": 25.99,
+    "stock": 150,
+    "category": "electronics",
+    "imageUrl": "https://cdn.yourdomain.com/images/mouse.jpg"
+  }
+}
+```
+
+---
+
+### Orders
+
+The Order resource represents a user's purchase.
+
+#### `POST /orders`
+
+**Description:** Creates a new order for the authenticated user. The user is identified via the Authorization token.
+
+**Request Body:**
+
+```json
+{
+  "items": [
+    {
+      "productId": "prod_m3n4o5p6",
+      "quantity": 2
+    },
+    {
+      "productId": "prod_q7r8s9t0",
+      "quantity": 1
+    }
+  ],
+  "shippingAddress": "123 Main St, Anytown, USA 12345"
+}
+```
+
+**Success Response (201 Created):**
+
+```json
+{
+  "data": {
+    "orderId": "ord_u1v2w3x4",
+    "userId": "usr_a1b2c3d4",
+    "status": "pending",
+    "totalAmount": 141.97,
+    "createdAt": "2025-10-03T19:04:00Z"
+  }
+}
+```
+
+---
+
+#### `GET /orders/{orderId}`
+
+**Description:** Retrieves a specific order. Users can only retrieve their own orders.
+
+**URL Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `orderId` | string | Yes | The unique identifier of the order. |
+
+**Success Response (200 OK):**
+
+```json
+{
+  "data": {
+    "orderId": "ord_u1v2w3x4",
+    "userId": "usr_a1b2c3d4",
+    "status": "shipped",
+    "totalAmount": 141.97,
+    "items": [
+        {
+          "productId": "prod_m3n4o5p6",
+          "name": "Wireless Mouse",
+          "quantity": 2,
+          "price": 25.99
+        },
+        {
+          "productId": "prod_q7r8s9t0",
+          "name": "Mechanical Keyboard",
+          "quantity": 1,
+          "price": 89.99
+        }
+    ],
+    "shippingAddress": "123 Main St, Anytown, USA 12345",
+    "createdAt": "2025-10-03T19:04:00Z",
+    "updatedAt": "2025-10-04T10:00:00Z"
+  }
+}
+```
+
+---
+
+**Last Updated:** 2025-10-03
