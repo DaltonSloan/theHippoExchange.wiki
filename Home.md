@@ -8,7 +8,7 @@
 <li>Getting Started
 <ul>
 <li>Base URL</a></li>
-<li>Authentication<</li>
+<li>Authentication</li>
 <li>Standard Responses</li>
 </ul>
 </li>
