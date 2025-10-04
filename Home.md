@@ -5,18 +5,18 @@
 <hr>
 <h2>Table of Contents</h2>
 <ol>
-<li><a href="https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#getting-started">Getting Started</a>
+<li>Getting Started
 <ul>
-<li><a href="https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#base-url">Base URL</a></li>
-<li><a href="https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#authentication">Authentication</a></li>
-<li><a href="https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#standard-responses">Standard Responses</a></li>
+<li>Base URL</a></li>
+<li>Authentication<</li>
+<li>Standard Responses</li>
 </ul>
 </li>
-<li><a href="https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#api-endpoints">API Endpoints</a>
+<li>API Endpoints</a>
 <ul>
-<li><a href="https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#users">Users</a></li>
-<li><a href="https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#products">Products</a></li>
-<li><a href="https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#orders">Orders</a></li>
+<li>Users</li>
+<li>Products</li>
+<li>Orders</li>
 </ul>
 </li>
 </ol>
@@ -24,7 +24,7 @@
 <h2>Getting Started</h2>
 <h3>Base URL</h3>
 <p>All API endpoints are relative to the following base URL:</p>
-<pre><code>https://api.yourdomain.com/v1
+<pre><code>https://api.thehippoexchange.com/swagger
 </code></pre>
 <h3>Authentication</h3>
 <p>All requests to the API must be authenticated. Authentication is handled via an API key passed in the request headers.</p>
