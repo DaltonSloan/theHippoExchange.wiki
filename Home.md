@@ -1,78 +1,76 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Backend API Documentation</h1>
-<p>Welcome to the official backend API documentation. This guide is intended for frontend developers (Web &amp; Mobile) and backend developers to provide a clear, simple, and accurate reference for all available endpoints and data structures.</p>
+<!--StartFragment--><html><head></head><body><h1>The HippoExchange API Documentation</h1>
+<p>Welcome to the official backend API documentation for The HippoExchange. This guide is for frontend and backend developers, providing a clear reference for all available endpoints and data structures.</p>
 <hr>
 <h2>Table of Contents</h2>
 <ol>
 <li>Getting Started
 <ul>
-<li>Base URL</a></li>
+<li>Base URL</li>
 <li>Authentication</li>
 <li>Standard Responses</li>
 </ul>
 </li>
-<li>API Endpoints</a>
+<li>API Endpoints
 <ul>
 <li>Users</li>
-<li>Products</li>
-<li>Orders</li>
+<li>Assets</li>
+<li>Maintenance</li>
 </ul>
 </li>
+<li>Clerk Webhooks (For Backend Developers)</li>
+<li>Admin &amp; Seeding (For Development)</li>
 </ol>
 <hr>
 <h2>Getting Started</h2>
 <h3>Base URL</h3>
-<p>All API endpoints are relative to the following base URL:</p>
-<pre><code>https://api.thehippoexchange.com/swagger
-</code></pre>
 
-<p><strong>Success Response (200 OK):</strong></p>
-<pre><code class="language-json">{
-  "data": {
-    "orderId": "ord_u1v2w3x4",
-    "userId": "usr_a1b2c3d4",
-    "status": "shipped",
-    "totalAmount": 141.97,
-    "items": [
-        {
-          "productId": "prod_m3n4o5p6",
-          "name": "Wireless Mouse",
-          "quantity": 2,
-          "price": 25.99
-        },
-        {
-          "productId": "prod_q7r8s9t0",
-          "name": "Mechanical Keyboard",
-          "quantity": 1,
-          "price": 89.99
-        }
-    ],
-    "shippingAddress": "123 Main St, Anytown, USA 12345",
-    "createdAt": "2025-10-03T19:04:00Z",
-    "updatedAt": "2025-10-04T10:00:00Z"
-  }
-}
-</code></pre>
+Environment | Base URL
+-- | --
+Local Development | http://localhost:8080/swagger
+Production | https://api.thehippoexchange.com/swagger
+
+
+<p><strong>Success Response (204 No Content):</strong> Indicates the deletion was successful.</p>
+<hr>
+<h2>Clerk Webhooks (For Backend Developers)</h2>
+<h4><code>POST /api/webhooks/clerk</code></h4>
+<p><strong>Description:</strong> Receives webhook events from Clerk to create, update, or delete users in the application database, keeping them in sync.</p>
+<p><strong>Authentication:</strong> Secured by Clerk's webhook signature (handled by Clerk).</p>
+<p><strong>Event Types Handled:</strong> <code>user.created</code>, <code>user.updated</code>, <code>user.deleted</code>.</p>
+<hr>
+<h2>Admin &amp; Seeding (For Development)</h2>
+<p>These endpoints are for setting up a local development environment with realistic test data.</p>
+<h4><code>POST /api/admin/seed</code></h4>
+<p><strong>Description:</strong> Seeds the database with 3 demo users and their associated assets and maintenance records. This is idempotent; it clears old demo data before adding new data.</p>
+<hr>
+<h4><code>DELETE /api/admin/seed</code></h4>
+<p><strong>Description:</strong> Removes only the demo data from the database. Other user data is unaffected.</p>
+<hr>
+<h4><code>GET /api/admin/seed/status</code></h4>
+<p><strong>Description:</strong> Checks if demo data currently exists in the database and returns a summary.</p>
 <hr>
 <p><strong>Last Updated:</strong> 2025-10-03</p></body></html><!--EndFragment-->
 </body>
-</html># Backend API Documentation
+</html># The HippoExchange API Documentation
 
-Welcome to the official backend API documentation. This guide is intended for frontend developers (Web & Mobile) and backend developers to provide a clear, simple, and accurate reference for all available endpoints and data structures.
+Welcome to the official backend API documentation for The HippoExchange. This guide is for frontend and backend developers, providing a clear reference for all available endpoints and data structures.
 
 ---
 
 ## Table of Contents
 
-1. [[Getting Started](https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#getting-started)](#getting-started)
-   - [[Base URL](https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#base-url)](#base-url)
-   - [[Authentication](https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#authentication)](#authentication)
-   - [[Standard Responses](https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#standard-responses)](#standard-responses)
-2. [[API Endpoints](https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#api-endpoints)](#api-endpoints)
-   - [[Users](https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#users)](#users)
-   - [[Products](https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#products)](#products)
-   - [[Orders](https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#orders)](#orders)
+1. Getting Started
+   - Base URL
+   - Authentication
+   - Standard Responses
+2. API Endpoints
+   - Users
+   - Assets
+   - Maintenance
+3. Clerk Webhooks (For Backend Developers)
+4. Admin & Seeding (For Development)
 
 ---
 
@@ -80,45 +78,45 @@ Welcome to the official backend API documentation. This guide is intended for fr
 
 ### Base URL
 
-All API endpoints are relative to the following base URL:
+| Environment | Base URL |
+|-------------|----------|
+| Local Development | `http://localhost:8080/swagger` |
+| Production | `https://api.thehippoexchange.com/swagger` |
 
-```
-https://api.yourdomain.com/v1
-```
+All API endpoints are relative to the base URL.
 
 ### Authentication
 
-All requests to the API must be authenticated. Authentication is handled via an API key passed in the request headers.
+Most endpoints require authentication to identify the user. This is done by passing the user's Clerk User ID in a custom request header.
 
 | Header Name | Value |
 |-------------|-------|
-| `Authorization` | `Bearer YOUR_API_KEY` |
+| `X-User-Id` | `user_...` (The user's Clerk ID) |
 
-Replace `YOUR_API_KEY` with the key provided to your team. Requests without a valid API key will receive a `401 Unauthorized` error.
+Requests to protected endpoints without this header will receive a `401 Unauthorized` error.
 
 **Example Request Header:**
 
 ```http
-Authorization: Bearer abc123def456ghi789
+X-User-Id: user_33UeIDzYloCoZABaaCR1WPmV7MT
 Content-Type: application/json
 ```
+
+**Demo User IDs for Testing:**
+
+You can use these IDs after seeding the database (see [[Admin & Seeding](https://claude.ai/chat/3b081774-8b76-4fd9-a039-bb61d4e954c6#admin--seeding-for-development)](#admin--seeding-for-development) section).
+
+| User | Role | Clerk User ID |
+|------|------|---------------|
+| John Smith | Homeowner | `user_33UeIDzYloCoZABaaCR1WPmV7MT` |
+| Jane Doe | Hobbyist | `user_33UeKv6eNbmLb2HClHd1PN51AZ5` |
+| Bob Builder | Contractor | `user_33UeOCZ7LGxjHJ8dkwnAIozslO0` |
 
 ### Standard Responses
 
 - **Success:** Successful requests will return a `2xx` status code.
-- **Client Error:** Invalid requests (e.g., missing parameters) will return a `4xx` status code.
+- **Client Error:** Invalid requests (e.g., missing parameters, auth failure) will return a `4xx` status code.
 - **Server Error:** Internal server issues will return a `5xx` status code.
-
-All error responses will follow this format:
-
-```json
-{
-  "error": {
-    "status": 404,
-    "message": "Resource not found."
-  }
-}
-```
 
 ---
 
@@ -126,267 +124,296 @@ All error responses will follow this format:
 
 ### Users
 
-The User resource represents the application's users.
+The User resource represents the application's users, synced from Clerk.
 
 #### `GET /users`
 
-**Description:** Retrieves a paginated list of all users.
+**Description:** Retrieves a list of all users in the database.
 
-**Query Parameters:**
+**Authentication:** None required.
 
-| Parameter | Type | Required | Default | Description |
-|-----------|------|----------|---------|-------------|
-| `page` | integer | No | 1 | The page number to retrieve. |
-| `limit` | integer | No | 20 | The number of users per page. |
-
-**Success Response (200 OK):**
-
-```json
-{
-  "data": [
-    {
-      "userId": "usr_a1b2c3d4",
-      "username": "jane_doe",
-      "email": "jane.doe@example.com",
-      "createdAt": "2025-10-03T18:30:00Z"
-    },
-    {
-      "userId": "usr_e5f6g7h8",
-      "username": "john_smith",
-      "email": "john.smith@example.com",
-      "createdAt": "2025-10-02T11:00:00Z"
-    }
-  ],
-  "pagination": {
-    "currentPage": 1,
-    "totalPages": 5,
-    "totalUsers": 98
-  }
-}
-```
+**Success Response (200 OK):** A JSON array of user objects.
 
 ---
 
 #### `GET /users/{userId}`
 
-**Description:** Retrieves a single user by their unique ID.
+**Description:** Retrieves a single user by their Clerk ID.
+
+**Authentication:** None required.
 
 **URL Parameters:**
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `userId` | string | Yes | The unique identifier of the user. |
+| `userId` | string | Yes | The ClerkId of the user. |
 
-**Success Response (200 OK):**
-
-```json
-{
-  "data": {
-    "userId": "usr_a1b2c3d4",
-    "username": "jane_doe",
-    "email": "jane.doe@example.com",
-    "firstName": "Jane",
-    "lastName": "Doe",
-    "createdAt": "2025-10-03T18:30:00Z"
-  }
-}
-```
-
-**Error Response (404 Not Found):**
-
-```json
-{
-  "error": {
-    "status": 404,
-    "message": "User not found."
-  }
-}
-```
+**Success Response (200 OK):** A single user object.
 
 ---
 
-#### `POST /users`
+#### `PATCH /users/{userId}`
 
-**Description:** Creates a new user.
+**Description:** Updates the profile information (phone number and address) for the authenticated user.
+
+**Authentication:** Required. The `X-User-Id` header must match the `{userId}` in the URL.
 
 **Request Body:**
 
 ```json
 {
-  "username": "new_user",
-  "email": "new.user@example.com",
-  "password": "aVeryStrongPassword123!",
-  "firstName": "New",
-  "lastName": "User"
-}
-```
-
-**Success Response (201 Created):**
-
-```json
-{
-  "data": {
-    "userId": "usr_i9j0k1l2",
-    "username": "new_user",
-    "email": "new.user@example.com",
-    "firstName": "New",
-    "lastName": "User",
-    "createdAt": "2025-10-03T19:04:00Z"
+  "phoneNumber": "+1-555-0101",
+  "address": {
+    "street": "123 Maple Street",
+    "city": "Springfield",
+    "state": "IL",
+    "postalCode": "62701",
+    "country": "USA"
   }
 }
 ```
-
----
-
-### Products
-
-The Product resource represents items available for sale.
-
-#### `GET /products`
-
-**Description:** Retrieves a list of all available products.
-
-**Query Parameters:**
-
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `category` | string | No | Filters products by category. |
-| `inStock` | boolean | No | Filters for products that are in stock. |
 
 **Success Response (200 OK):**
 
 ```json
 {
-  "data": [
-    {
-      "productId": "prod_m3n4o5p6",
-      "name": "Wireless Mouse",
-      "price": 25.99,
-      "stock": 150,
-      "category": "electronics"
-    },
-    {
-      "productId": "prod_q7r8s9t0",
-      "name": "Mechanical Keyboard",
-      "price": 89.99,
-      "stock": 75,
-      "category": "electronics"
-    }
-  ]
+  "message": "Profile updated successfully."
 }
 ```
 
 ---
 
-#### `GET /products/{productId}`
+### Assets
 
-**Description:** Retrieves a single product by its unique ID.
+The Asset resource represents a physical item owned by a user.
 
-**URL Parameters:**
+#### `POST /assets`
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `productId` | string | Yes | The unique identifier of the product. |
+**Description:** Creates a new asset for the authenticated user.
 
-**Success Response (200 OK):**
-
-```json
-{
-  "data": {
-    "productId": "prod_m3n4o5p6",
-    "name": "Wireless Mouse",
-    "description": "An ergonomic wireless mouse with a long-lasting battery.",
-    "price": 25.99,
-    "stock": 150,
-    "category": "electronics",
-    "imageUrl": "https://cdn.yourdomain.com/images/mouse.jpg"
-  }
-}
-```
-
----
-
-### Orders
-
-The Order resource represents a user's purchase.
-
-#### `POST /orders`
-
-**Description:** Creates a new order for the authenticated user. The user is identified via the Authorization token.
+**Authentication:** Required.
 
 **Request Body:**
 
 ```json
 {
-  "items": [
-    {
-      "productId": "prod_m3n4o5p6",
-      "quantity": 2
-    },
-    {
-      "productId": "prod_q7r8s9t0",
-      "quantity": 1
-    }
-  ],
-  "shippingAddress": "123 Main St, Anytown, USA 12345"
+    "itemName": "Push Lawn Mower",
+    "brandName": "Honda",
+    "category": "Lawn & Garden",
+    "purchaseDate": "2023-07-03T00:00:00Z",
+    "purchaseCost": 449.99,
+    "currentLocation": "Garage - Left Side",
+    "images": ["https://via.placeholder.com/400x300?text=Honda+Lawn+Mower"],
+    "conditionDescription": "Good condition, well-maintained.",
+    "status": "available",
+    "favorite": true
 }
 ```
 
-**Success Response (201 Created):**
-
-```json
-{
-  "data": {
-    "orderId": "ord_u1v2w3x4",
-    "userId": "usr_a1b2c3d4",
-    "status": "pending",
-    "totalAmount": 141.97,
-    "createdAt": "2025-10-03T19:04:00Z"
-  }
-}
-```
+**Success Response (201 Created):** The newly created asset object, including its database Id.
 
 ---
 
-#### `GET /orders/{orderId}`
+#### `GET /assets`
 
-**Description:** Retrieves a specific order. Users can only retrieve their own orders.
+**Description:** Retrieves all assets owned by the authenticated user.
+
+**Authentication:** Required.
+
+**Success Response (200 OK):** A JSON array of the user's asset objects.
+
+---
+
+#### `GET /assets/{assetId}`
+
+**Description:** Retrieves a specific asset by its ID.
+
+**Authentication:** Required. User must be the owner of the asset.
 
 **URL Parameters:**
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `orderId` | string | Yes | The unique identifier of the order. |
+| `assetId` | string | Yes | The database ID of the asset. |
 
-**Success Response (200 OK):**
+**Success Response (200 OK):** A single asset object.
+
+---
+
+#### `PUT /assets/{assetId}`
+
+**Description:** Updates an existing asset.
+
+**Authentication:** Required. User must be the owner of the asset.
+
+**URL Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `assetId` | string | Yes | The database ID of the asset. |
+
+**Request Body:** A JSON object with the asset fields to update.
+
+**Success Response (204 No Content):** Indicates the update was successful.
+
+---
+
+#### `DELETE /assets/{assetId}`
+
+**Description:** Deletes an asset.
+
+**Authentication:** Required. User must be the owner of the asset.
+
+**URL Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `assetId` | string | Yes | The database ID of the asset. |
+
+**Success Response (204 No Content):** Indicates the deletion was successful.
+
+---
+
+### Maintenance
+
+The Maintenance resource represents a maintenance task or record for an Asset.
+
+#### `POST /maintenance`
+
+**Description:** Creates a new maintenance record for an asset.
+
+**Authentication:** Required. User must own the associated asset.
+
+**Request Body:**
 
 ```json
 {
-  "data": {
-    "orderId": "ord_u1v2w3x4",
-    "userId": "usr_a1b2c3d4",
-    "status": "shipped",
-    "totalAmount": 141.97,
-    "items": [
-        {
-          "productId": "prod_m3n4o5p6",
-          "name": "Wireless Mouse",
-          "quantity": 2,
-          "price": 25.99
-        },
-        {
-          "productId": "prod_q7r8s9t0",
-          "name": "Mechanical Keyboard",
-          "quantity": 1,
-          "price": 89.99
-        }
-    ],
-    "shippingAddress": "123 Main St, Anytown, USA 12345",
-    "createdAt": "2025-10-03T19:04:00Z",
-    "updatedAt": "2025-10-04T10:00:00Z"
-  }
+    "assetId": "673c68b739d8b2e1b3d8e4a1",
+    "brandName": "Honda",
+    "productName": "Push Lawn Mower",
+    "purchaseLocation": "Home Depot",
+    "costPaid": 449.99,
+    "maintenanceDueDate": "2026-04-01T00:00:00Z",
+    "maintenanceTitle": "Oil Change",
+    "maintenanceDescription": "Change engine oil and replace filter.",
+    "maintenanceStatus": "pending",
+    "preserveFromPrior": false,
+    "requiredTools": ["Oil drain pan", "wrench set"],
+    "toolLocation": "Garage Toolbox"
 }
 ```
+
+**Success Response (201 Created):** The newly created maintenance object.
+
+---
+
+#### `GET /maintenance`
+
+**Description:** Retrieves all maintenance records for all assets owned by the authenticated user.
+
+**Authentication:** Required.
+
+**Success Response (200 OK):** A JSON array of maintenance objects.
+
+---
+
+#### `GET /assets/{assetId}/maintenance`
+
+**Description:** Retrieves all maintenance records for a single, specific asset.
+
+**Authentication:** Required. User must own the asset.
+
+**URL Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `assetId` | string | Yes | The database ID of the asset. |
+
+**Success Response (200 OK):** A JSON array of maintenance objects for that asset.
+
+---
+
+#### `GET /maintenance/{maintenanceId}`
+
+**Description:** Retrieves a single maintenance record by its ID.
+
+**Authentication:** Required. User must own the associated asset.
+
+**URL Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `maintenanceId` | string | Yes | The database ID of the maintenance record. |
+
+**Success Response (200 OK):** A single maintenance object.
+
+---
+
+#### `PUT /maintenance/{maintenanceId}`
+
+**Description:** Updates a maintenance record.
+
+**Authentication:** Required. User must own the associated asset.
+
+**URL Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `maintenanceId` | string | Yes | The database ID of the maintenance record. |
+
+**Request Body:** The complete maintenance object with updated fields.
+
+**Success Response (204 No Content):** Indicates the update was successful.
+
+---
+
+#### `DELETE /maintenance/{maintenanceId}`
+
+**Description:** Deletes a maintenance record.
+
+**Authentication:** Required. User must own the associated asset.
+
+**URL Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `maintenanceId` | string | Yes | The database ID of the maintenance record. |
+
+**Success Response (204 No Content):** Indicates the deletion was successful.
+
+---
+
+## Clerk Webhooks (For Backend Developers)
+
+#### `POST /api/webhooks/clerk`
+
+**Description:** Receives webhook events from Clerk to create, update, or delete users in the application database, keeping them in sync.
+
+**Authentication:** Secured by Clerk's webhook signature (handled by Clerk).
+
+**Event Types Handled:** `user.created`, `user.updated`, `user.deleted`.
+
+---
+
+## Admin & Seeding (For Development)
+
+These endpoints are for setting up a local development environment with realistic test data.
+
+#### `POST /api/admin/seed`
+
+**Description:** Seeds the database with 3 demo users and their associated assets and maintenance records. This is idempotent; it clears old demo data before adding new data.
+
+---
+
+#### `DELETE /api/admin/seed`
+
+**Description:** Removes only the demo data from the database. Other user data is unaffected.
+
+---
+
+#### `GET /api/admin/seed/status`
+
+**Description:** Checks if demo data currently exists in the database and returns a summary.
 
 ---
 
