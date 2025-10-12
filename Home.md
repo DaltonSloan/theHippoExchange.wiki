@@ -527,7 +527,6 @@ The Maintenance resource represents a maintenance task or record for an Asset.
 |-------|------|----------|---------|-------------|
 | `brandName` | string | No | `""` | Brand of the product |
 | `productName` | string | No | `""` | Name of the product |
-| `purchaseLocation` | string | No | `""` | Where product was purchased |
 | `costPaid` | decimal | No | `0.00` | Cost of the product/service |
 | `maintenanceDueDate` | DateTime | No | `0001-01-01T00:00:00Z` | When maintenance is due (ISO 8601 format) |
 | `maintenanceTitle` | string | No | `""` | Brief title of maintenance task |
@@ -543,7 +542,6 @@ The Maintenance resource represents a maintenance task or record for an Asset.
 {
   "brandName": "Honda",
   "productName": "Push Lawn Mower",
-  "purchaseLocation": "Home Depot",
   "costPaid": 449.99,
   "maintenanceDueDate": "2026-04-01T00:00:00Z",
   "maintenanceTitle": "Oil Change",
@@ -603,7 +601,6 @@ The Maintenance resource represents a maintenance task or record for an Asset.
 |-------|------|----------|-------------|
 | `brandName` | string | Yes | Brand of the product |
 | `productName` | string | Yes | Name of the product |
-| `purchaseLocation` | string | Yes | Where product was purchased |
 | `costPaid` | decimal | Yes | Cost of the product/service |
 | `maintenanceDueDate` | DateTime | Yes | When maintenance is due (ISO 8601 format) |
 | `maintenanceTitle` | string | Yes | Brief title of maintenance task |
@@ -619,7 +616,6 @@ The Maintenance resource represents a maintenance task or record for an Asset.
 {
   "brandName": "Honda",
   "productName": "Push Lawn Mower",
-  "purchaseLocation": "Home Depot",
   "costPaid": 449.99,
   "maintenanceDueDate": "2026-04-01T00:00:00Z",
   "maintenanceTitle": "Oil Change",
