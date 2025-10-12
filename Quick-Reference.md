@@ -44,7 +44,6 @@
 {
   "brandName": "String",
   "productName": "String",
-  "purchaseLocation": "String",
   "costPaid": 0.00,                        // decimal
   "maintenanceDueDate": "2026-04-01T00:00:00Z",
   "maintenanceTitle": "String",
