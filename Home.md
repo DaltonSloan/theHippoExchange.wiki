@@ -532,7 +532,6 @@ The Maintenance resource represents a maintenance task or record for an Asset.
 | `maintenanceTitle` | string | No | `""` | Brief title of maintenance task |
 | `maintenanceDescription` | string | No | `""` | Detailed description of maintenance |
 | `maintenanceStatus` | string | No | `"Pending"` | Status (e.g., "pending", "completed", "overdue") |
-| `preserveFromPrior` | boolean | No | `false` | Whether to preserve from prior maintenance |
 | `requiredTools` | string[] | No | `[]` | List of tools needed |
 | `toolLocation` | string | No | `""` | Where tools are stored |
 
@@ -547,7 +546,6 @@ The Maintenance resource represents a maintenance task or record for an Asset.
   "maintenanceTitle": "Oil Change",
   "maintenanceDescription": "Change engine oil and replace filter.",
   "maintenanceStatus": "pending",
-  "preserveFromPrior": false,
   "requiredTools": ["Oil drain pan", "wrench set"],
   "toolLocation": "Garage Toolbox"
 }
@@ -606,7 +604,6 @@ The Maintenance resource represents a maintenance task or record for an Asset.
 | `maintenanceTitle` | string | Yes | Brief title of maintenance task |
 | `maintenanceDescription` | string | Yes | Detailed description of maintenance |
 | `maintenanceStatus` | string | Yes | Status (e.g., "pending", "completed", "overdue") |
-| `preserveFromPrior` | boolean | Yes | Whether to preserve from prior maintenance |
 | `requiredTools` | string[] | Yes | List of tools needed |
 | `toolLocation` | string | Yes | Where tools are stored |
 
@@ -621,7 +618,6 @@ The Maintenance resource represents a maintenance task or record for an Asset.
   "maintenanceTitle": "Oil Change",
   "maintenanceDescription": "Change engine oil and replace filter. Use SAE 30 oil.",
   "maintenanceStatus": "completed",
-  "preserveFromPrior": true,
   "requiredTools": ["Oil drain pan", "wrench set", "funnel"],
   "toolLocation": "Garage Toolbox"
 }
