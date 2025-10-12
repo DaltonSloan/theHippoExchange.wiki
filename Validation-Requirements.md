@@ -43,13 +43,11 @@ This document summarizes the data validation requirements added to the API docum
 **All Body Fields Optional with Defaults:**
 - `brandName` → `""`
 - `productName` → `""`
-- `purchaseLocation` → `""`
 - `costPaid` → `0.00`
 - `maintenanceDueDate` → `0001-01-01T00:00:00Z`
 - `maintenanceTitle` → `""`
 - `maintenanceDescription` → `""`
 - `maintenanceStatus` → `"Pending"`
-- `preserveFromPrior` → `false`
 - `requiredTools` → `[]`
 - `toolLocation` → `""`
 
@@ -57,13 +55,11 @@ This document summarizes the data validation requirements added to the API docum
 **All Fields Required** (full replacement update):
 - ✅ `brandName`
 - ✅ `productName`
-- ✅ `purchaseLocation`
 - ✅ `costPaid`
 - ✅ `maintenanceDueDate`
 - ✅ `maintenanceTitle`
 - ✅ `maintenanceDescription`
 - ✅ `maintenanceStatus`
-- ✅ `preserveFromPrior`
 - ✅ `requiredTools`
 - ✅ `toolLocation`
 
